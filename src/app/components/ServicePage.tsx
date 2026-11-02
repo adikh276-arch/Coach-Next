@@ -1,3 +1,4 @@
+import { preserveQueryParams } from '@/lib/navigation';
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 import { ArrowLeft, Calendar, Video, FileText, TrendingUp, Clock, Users, Award, Star, MessageCircle, Phone, CheckCircle, ChevronRight, ChevronLeft, ChevronDown, ArrowRight, Play, BookOpen, Headphones, BarChart3, Sparkles, Heart, Wind, Brain, Activity, Smile, Target, Moon, Briefcase, Music, Circle, Sunrise, Waves, Coffee, ArrowUpRight, Library, Droplet, Scale, Gauge, Utensils, Weight, Box, GlassWater, CalendarDays, Baby, Ruler, NotebookPen, Cigarette, Zap, AlertCircle, Shield, UtensilsCrossed, PlayCircle, Check, Building2, ClipboardCheck, Eye, BarChart, Stethoscope, Microscope, HeartPulse, Bone, Ear, ScanEye, Syringe, UserCircle, Pill, Skull, Flame, TestTube, Droplets, Users2, BriefcaseMedical, FolderOpen, ShoppingBag, Headset, Flag, Route, Thermometer, Beer, Leaf, X, Pencil, User, BookOpenCheck, DollarSign, Calculator, Sparkle, Layers, ExternalLink } from "lucide-react";
@@ -274,10 +275,10 @@ const serviceDetails: Record<string, {
     quickTools: [
       { label: "360° Skill Profiling",         Icon: BookOpen,  grad: "#F39C12", link: "https://app.mantracare.org/360-degree-form/" },
       { label: "Assessment",      Icon: BarChart3, grad: "#3498DB", link: "https://app.mantracare.com/coachapp/assessments/" },
-      { label: "Academy",         Icon: Library,   grad: "#FF9F43", link: "https://platform\.mantracare.com/app/mantracoach_academy/" },
+      { label: "Academy",         Icon: Library,   grad: "#FF9F43", link: "https://platform.mantracare.com/app/mantracoach_academy/" },
       { label: "My Journey",       Icon: Route,     grad: "#27AE60", link: null },
       { label: "AI Role Plays",   Icon: Target,    grad: "#9B59B6", link: "https://mantracoach.org/ai-roleplay/" },
-      { label: "Vision Board",    Icon: Sparkles,  grad: "#E74C3C", link: "https://app.mantracare.org/coachapp/improvement-canvas/" },
+      { label: "Vision Board",    Icon: Sparkles,  grad: "#E74C3C", link: "/coach/coaching_areas/career/improvement_canvas/" },
     ],
     trackers: [
       { label: "Daily Focus Tracker", iconKey: "assessment", grad: "#F39C12", link: "/coach/daily_focus/" },
@@ -3858,7 +3859,8 @@ export function ServicePage() {
                     onClick={() => {
                       if (tool.link) {
                         if (tool.link.startsWith('http')) {
-                          window.open(tool.link, '_blank', 'noopener,noreferrer');
+                          const targetUrl = preserveQueryParams(tool.link);
+                        window.open(targetUrl, '_blank', 'noopener,noreferrer');
                         } else {
                           navigate(tool.link);
                         }
@@ -3916,7 +3918,8 @@ export function ServicePage() {
                       setShowMobileAppModal(true);
                     } else if (tool.link) {
                       if (tool.link.startsWith('http')) {
-                        window.open(tool.link, '_blank', 'noopener,noreferrer');
+                        const targetUrl = preserveQueryParams(tool.link);
+                        window.open(targetUrl, '_blank', 'noopener,noreferrer');
                       } else {
                         navigate(tool.link);
                       }
@@ -4781,7 +4784,8 @@ export function ServicePage() {
                         setShowMobileAppModal(true);
                       } else if (tool.link) {
                         if (tool.link.startsWith('http')) {
-                          window.open(tool.link, '_blank', 'noopener,noreferrer');
+                          const targetUrl = preserveQueryParams(tool.link);
+                        window.open(targetUrl, '_blank', 'noopener,noreferrer');
                         } else {
                           navigate(tool.link);
                         }
@@ -4818,7 +4822,8 @@ export function ServicePage() {
                     onClick={() => {
                       if (tool.link) {
                         if (tool.link.startsWith('http')) {
-                          window.open(tool.link, '_blank', 'noopener,noreferrer');
+                          const targetUrl = preserveQueryParams(tool.link);
+                        window.open(targetUrl, '_blank', 'noopener,noreferrer');
                         } else {
                           navigate(tool.link);
                         }
@@ -5082,7 +5087,8 @@ export function ServicePage() {
                           setShowMobileAppModal(true);
                         } else if (tool.link) {
                           if (tool.link.startsWith('http')) {
-                            window.open(tool.link, '_blank', 'noopener,noreferrer');
+                            const targetUrl = preserveQueryParams(tool.link);
+                        window.open(targetUrl, '_blank', 'noopener,noreferrer');
                           } else {
                             navigate(tool.link);
                           }

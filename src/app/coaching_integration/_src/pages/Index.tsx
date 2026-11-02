@@ -1,3 +1,4 @@
+import HeaderBackButton from '@/components/HeaderBackButton';
 import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Briefcase, Loader2 } from "lucide-react";
@@ -41,7 +42,10 @@ const Index = () => {
   return (
     <div className="min-h-screen pb-16">
       {/* Hero Header */}
-      <div className="hero-section px-4 pt-10 pb-8 md:pt-14 md:pb-10 mb-6 md:mb-8 mx-2 md:mx-6 lg:mx-auto lg:max-w-3xl mt-4">
+      <div className="hero-section px-4 pt-10 pb-8 md:pt-14 md:pb-10 mb-6 md:mb-8 mx-2 md:mx-6 lg:mx-auto lg:max-w-3xl mt-4 relative">
+        <div className="absolute left-4 md:left-6 top-6 z-20">
+          <HeaderBackButton />
+        </div>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}

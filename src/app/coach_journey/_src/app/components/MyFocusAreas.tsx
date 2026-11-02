@@ -13,6 +13,7 @@ import { FOCUS_AREAS, calculateFocusAreaScores, calculateActualProgress } from '
 import { useAssessments } from '../context/AssessmentContext';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
+import { handleExit } from '@/lib/navigation';
 
 export function MyFocusAreas() {
   const { t } = useTranslation();
@@ -58,7 +59,7 @@ export function MyFocusAreas() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button
-            onClick={() => window.location.replace('/coach/coaching_areas')}
+            onClick={() => handleExit()}
             className="p-2 rounded-xl hover:bg-white transition-colors text-slate-500 shadow-sm border border-slate-200"
           >
             <ChevronLeft className="h-5 w-5" />

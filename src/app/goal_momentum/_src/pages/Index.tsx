@@ -1,3 +1,4 @@
+import HeaderBackButton from '@/components/HeaderBackButton';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronLeft, History, ArrowLeft, Crosshair } from 'lucide-react';
@@ -38,6 +39,9 @@ export default function Index() {
           transition={{ duration: 0.4 }}
         >
 
+          <div className="absolute left-6 top-6">
+            <HeaderBackButton />
+          </div>
           <div className="text-center space-y-1.5">
             <h1 className="text-xl md:text-2xl font-bold text-foreground tracking-tight flex items-center justify-center gap-2.5">
               <span className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">

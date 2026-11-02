@@ -1,3 +1,4 @@
+import HeaderBackButton from '@/components/HeaderBackButton';
 import { useState, useCallback } from "react";
 import TrackerForm from "@/components/TrackerForm";
 import InsightsSection from "@/components/InsightsSection";
@@ -18,6 +19,9 @@ const Index = () => {
 
       <div className="relative z-10 py-4 px-4 md:py-6">
         <div className="max-w-2xl mx-auto space-y-4">
+          <div className="flex items-center justify-start mb-2">
+            <HeaderBackButton />
+          </div>
           {/* Tracker Form */}
           <TrackerForm onSaved={handleSaved} />
 

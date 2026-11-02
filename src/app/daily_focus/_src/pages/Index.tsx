@@ -1,3 +1,4 @@
+import HeaderBackButton from '@/components/HeaderBackButton';
 import { useState } from 'react';
 import { Activity, ChevronDown, Check, Target, Brain, TrendingUp, History, ClipboardCheck } from 'lucide-react';
 import { ShareModal } from '@/components/ShareModal';
@@ -66,6 +67,9 @@ const Index = () => {
       {/* Hero Header - clean white */}
       <div className="w-full py-10 sm:py-12 text-center relative bg-card border-b border-border/40">
         <div className="relative max-w-4xl mx-auto px-4">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2">
+            <HeaderBackButton />
+          </div>
           <div className="flex items-center justify-center gap-3 mb-2">
             <div className="p-2.5 rounded-xl" style={{ background: 'var(--gradient-primary)', boxShadow: '0 4px 14px hsl(158 64% 42% / 0.3)' }}>
               <Activity className="w-6 h-6 text-white" />

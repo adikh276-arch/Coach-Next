@@ -1,3 +1,4 @@
+import HeaderBackButton from '@/components/HeaderBackButton';
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { ShareModal } from "@/components/ShareModal";
@@ -79,7 +80,10 @@ const Index = () => {
         <div className="relative rounded-3xl mb-8 shadow-elevated">
           {/* Gradient top bar */}
           <div className="h-2 w-full bg-gradient-to-r from-primary via-violet-mid to-primary rounded-t-3xl" />
-          <div className="bg-gradient-to-b from-accent/60 to-card px-6 py-8 md:py-10 text-center rounded-3xl overflow-hidden">
+          <div className="bg-gradient-to-b from-accent/60 to-card px-6 py-8 md:py-10 text-center rounded-3xl overflow-hidden relative">
+            <div className="absolute left-6 top-8 md:top-10">
+              <HeaderBackButton />
+            </div>
             <div className="flex items-center justify-center gap-3 mb-3">
               <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-primary-foreground shadow-md">
                 <Brain className="h-5 w-5" />
