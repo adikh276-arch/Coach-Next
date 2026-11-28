@@ -42,9 +42,9 @@ if (!i18n.isInitialized) {
         escapeValue: false
       },
       detection: {
-        order: ["querystring", "localStorage", "navigator"],
+        order: ["querystring"],
         lookupQuerystring: "lang",
-        caches: ["localStorage"]
+        caches: []
       }
     });
 } else {

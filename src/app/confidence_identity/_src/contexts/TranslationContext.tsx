@@ -18,20 +18,17 @@ const TranslationContext = createContext<TranslationContextType>({
 export const useTranslation = () => useContext(TranslationContext);
 
 const SUPPORTED_LANGS = [
-  "en", "es", "fr", "pt", "de", "ar", "hi", "bn", "zh-cn", "ja", "id", "tr", "vi", "ko", "ru", "it", "pl", "th", "tl"
+  "en", "bg", "es", "fr", "pt", "de", "ar", "hi", "bn", "zh-cn", "ja", "id", "tr", "vi", "ko", "ru", "it", "pl", "th", "tl"
 ];
 
 const STORAGE_KEY = "user_language";
 
 export function TranslationProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState(() => {
+    if (typeof window === "undefined") return "en";
     const params = new URLSearchParams(window.location.search);
     const urlLang = params.get("lang")?.toLowerCase();
     if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
-    
-    const savedLang = localStorage.getItem(STORAGE_KEY);
-    if (savedLang && SUPPORTED_LANGS.includes(savedLang)) return savedLang;
-    
     return "en";
   });
 

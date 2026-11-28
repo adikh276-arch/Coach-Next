@@ -5,6 +5,7 @@ import LanguageDetector from "i18next-browser-languagedetector";
 // Create a mapping of languages to their names for the UI
 export const LANGUAGES = [
   { code: "en", name: "English" },
+  { code: "bg", name: "Български" },
   { code: "es", name: "Español" },
   { code: "fr", name: "Français" },
   { code: "de", name: "Deutsch" },
@@ -59,9 +60,9 @@ i18nInstance.init({
   },
   fallbackLng: "en",
   detection: {
-    order: ["querystring", "localStorage", "navigator"],
+    order: ["querystring"],
     lookupQuerystring: "lang",
-    caches: isBrowser ? ["localStorage"] : [],
+    caches: [],
   },
   interpolation: {
     escapeValue: false,
@@ -75,23 +76,32 @@ export const addResourceBundle = (lng: string, resources: any) => {
   }
 };
 
-// Initial load for detected language
-const getShortLng = (lng: string) => {
-  if (!lng) return 'en';
-  const low = lng.toLowerCase();
+// Initial load for detected language (only when lang query param is present)
+const getUrlLang = () => {
+  if (!isBrowser) return null;
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('lang');
+  if (!raw) return null;
+  const low = raw.toLowerCase();
   if (low.startsWith('zh-tw') || low.startsWith('zh-hk') || low.startsWith('zh-hant')) return 'zh-TW';
   if (low.startsWith('zh')) return 'zh-CN';
-  return lng.split('-')[0];
+  return low.split('-')[0];
 };
-const initialLng = getShortLng(i18n.language);
 
-if (isBrowser && initialLng && initialLng !== 'en') {
-  import(`./i18n/locales/${initialLng}.json`)
-    .then(translation => {
-      addResourceBundle(initialLng, translation.default);
-      i18n.changeLanguage(initialLng);
-    })
-    .catch(err => console.error("Initial lang load failed", err));
+const initialLng = getUrlLang();
+
+if (isBrowser) {
+  if (initialLng && initialLng !== 'en') {
+    import(`./i18n/locales/${initialLng}.json`)
+      .then(translation => {
+        addResourceBundle(initialLng, translation.default);
+        i18n.changeLanguage(initialLng);
+      })
+      .catch(err => console.error("Initial lang load failed", err));
+  } else {
+    // Force English if no lang parameter in URL
+    i18n.changeLanguage('en');
+  }
 }
 
 i18n.on('languageChanged', (lng) => {

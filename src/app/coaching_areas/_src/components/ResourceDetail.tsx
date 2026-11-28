@@ -15,12 +15,12 @@ interface Props {
 const ResourceDetail = ({ areaId, resourceType, resources: originalResources, onBack }: Props) => {
   const { t } = useTranslation();
   const { getTranslatedResource } = useTranslatedContent();
-  const resources = getTranslatedResource(areaId, originalResources);
+  const resources: AreaResources = getTranslatedResource(areaId, originalResources);
 
   const titles = { 
-    tips: t("common.tips.title", "Tips"), 
-    quotes: t("common.quotes.title", "Quotes"), 
-    ebooks: t("common.ebooks.title", "Ebooks") 
+    tips: t("common.tips.title", { defaultValue: t("common.tips", { defaultValue: "Tips" }) }), 
+    quotes: t("common.quotes.title", { defaultValue: t("common.quotes", { defaultValue: "Quotes" }) }), 
+    ebooks: t("common.ebooks.title", { defaultValue: t("common.ebooks", { defaultValue: "Ebooks" }) }) 
   };
 
   return (
@@ -123,9 +123,9 @@ const ResourceDetail = ({ areaId, resourceType, resources: originalResources, on
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-bold text-foreground">{book.title}</p>
-                    <p className="mt-1 text-xs font-semibold text-primary">– {t("common.by", "by")} {book.author}</p>
+                    <p className="mt-1 text-xs font-semibold text-primary">– {t("common.by", { defaultValue: "by" })} {book.author}</p>
                   </div>
-                  <span className="shrink-0 text-xs font-semibold text-primary whitespace-nowrap">{t("common.readNow", "Read Now")} →</span>
+                  <span className="shrink-0 text-xs font-semibold text-primary whitespace-nowrap">{t("common.readNow", { defaultValue: "Read Now" })} →</span>
                 </Wrapper>
               </motion.div>
             );

@@ -19,7 +19,11 @@ const getTargetUrl = () => {
 const databaseUrl = getTargetUrl();
 
 if (!databaseUrl) {
-  console.error('[db] CRITICAL: No database connection string provided. Database integration will remain disabled.');
+  if (process.env.NODE_ENV === 'development') {
+    console.info("[db] Running in offline/mock mode (DATABASE_URL not set).");
+  } else {
+    console.warn('[db] No database connection string provided. Database integration will remain disabled.');
+  }
 }
 
 const baseSql = databaseUrl ? neon(databaseUrl) : null;

@@ -23,6 +23,7 @@ export function useTranslation() {
 
 const LANGUAGES: Language[] = [
   { code: 'en', name: 'English' },
+  { code: 'bg', name: 'Български' },
   { code: 'es', name: 'Español' },
   { code: 'fr', name: 'Français' },
   { code: 'de', name: 'Deutsch' },

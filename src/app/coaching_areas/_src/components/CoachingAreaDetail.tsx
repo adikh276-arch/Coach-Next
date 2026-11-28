@@ -69,6 +69,11 @@ const CoachingAreaDetail = ({ area, onBack, onExerciseClick, onLearnClick, onRes
             const IconComponent = icons[ex.lucideIcon as keyof typeof icons];
             const colorClass = exerciseColorMap[ex.color];
             const templateId = exerciseTitleToTemplateId[ex.title as keyof typeof exerciseTitleToTemplateId] || ex.title;
+            const translatedTitle = t(`exercises.${templateId}.title`, {
+              defaultValue: t(`exercises.${ex.title}.title`, {
+                defaultValue: t(`exercises.${ex.title}`, { defaultValue: ex.title })
+              })
+            });
             
             return (
               <motion.button
@@ -91,7 +96,7 @@ const CoachingAreaDetail = ({ area, onBack, onExerciseClick, onLearnClick, onRes
                   )}
                 </div>
                 <span className="text-xs font-semibold text-foreground text-center leading-tight max-w-[90px]">
-                  {t(`exercises.${templateId}.title`, { defaultValue: ex.title })}
+                  {translatedTitle}
                 </span>
               </motion.button>
             );
@@ -160,10 +165,14 @@ const CoachingAreaDetail = ({ area, onBack, onExerciseClick, onLearnClick, onRes
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-base font-bold text-foreground">
-                    {t(`common.${resource.type}.title`, { defaultValue: resource.title })}
+                    {t(`common.${resource.type}.title`, {
+                      defaultValue: t(`resources.${resource.type}.title`, { defaultValue: resource.title })
+                    })}
                   </h3>
                   <p className="text-sm text-muted-foreground truncate">
-                    {t(`common.${resource.type}.subtitle`, { defaultValue: resource.subtitle })}
+                    {t(`common.${resource.type}.subtitle`, {
+                      defaultValue: t(`resources.${resource.type}.subtitle`, { defaultValue: resource.subtitle })
+                    })}
                   </p>
                 </div>
                 <ChevronRight className="h-5 w-5 text-muted-foreground/50" />

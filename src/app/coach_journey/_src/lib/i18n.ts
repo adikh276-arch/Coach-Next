@@ -18,9 +18,9 @@ i18n
       loadPath: '/coach/coach_journey/locales/{{lng}}/translation.json',
     },
     detection: {
-      order: ['querystring', 'cookie', 'localStorage', 'navigator', 'htmlTag'],
+      order: ['querystring'],
       lookupQuerystring: 'lang', // As requested: /?lang=FR
-      caches: ['localStorage', 'cookie'],
+      caches: [],
     }
   });
 

@@ -26,14 +26,34 @@ import BigRocksExercise from "@/components/BigRocksExercise";
 import RockingChairExercise from "@/components/RockingChairExercise";
 import SmartGoalsExercise from "@/components/SmartGoalsExercise";
 import { useTranslation } from "react-i18next";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter, useParams, useSearchParams } from "next/navigation";
+import { addResourceBundle } from "../i18n";
 
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '_').replace(/[^\w-]+/g, '');
 
 const Index = () => {
   const { t, i18n } = useTranslation();
   const params = useParams();
+  const searchParams = useSearchParams();
   const router = useRouter();
+
+  // Ensure active language is synced with URL search params (e.g. ?lang=bg)
+  useEffect(() => {
+    const lang = searchParams.get("lang");
+    if (lang && lang.toLowerCase() !== "en") {
+      const code = lang.toLowerCase().split("-")[0];
+      if (i18n.language !== code) {
+        import(`../i18n/locales/${code}.json`)
+          .then((translation) => {
+            addResourceBundle(code, translation.default);
+            i18n.changeLanguage(code);
+          })
+          .catch((err) => console.error("Dynamic lang switch failed", err));
+      }
+    } else if (!lang && i18n.language !== "en") {
+      i18n.changeLanguage("en");
+    }
+  }, [searchParams, i18n]);
 
   const slug = (params.slug as string[]) || [];
   
@@ -58,22 +78,32 @@ const Index = () => {
   const selectedLearn = (areaId && learnIndex) ? { areaId, index: parseInt(learnIndex) } : null;
   const selectedResource = (areaId && resourceType) ? { areaId, type: resourceType as any } : null;
 
+  // Helper to preserve URL search query parameters (such as lang=bg)
+  const navigateWithQuery = (path: string) => {
+    if (typeof window !== "undefined") {
+      const search = window.location.search;
+      router.push(search ? `${path}${search}` : path);
+    } else {
+      router.push(path);
+    }
+  };
+
   const handleAreaClick = (area: CoachingArea) => {
-    router.push(`/coaching_areas/${area.id}`);
+    navigateWithQuery(`/coaching_areas/${area.id}`);
   };
 
   const handleExerciseClick = (exercise: Exercise) => {
     if (selectedArea) {
-      router.push(`/coaching_areas/${selectedArea.id}/${slugify(exercise.title)}`);
+      navigateWithQuery(`/coaching_areas/${selectedArea.id}/${slugify(exercise.title)}`);
     }
   };
 
   const handleLearnClick = (areaId: string, lIdx: number) => {
-    router.push(`/coaching_areas/${areaId}/learn/${lIdx}`);
+    navigateWithQuery(`/coaching_areas/${areaId}/learn/${lIdx}`);
   };
 
   const handleResourceClick = (areaId: string, rType: "tips" | "quotes" | "ebooks") => {
-    router.push(`/coaching_areas/${areaId}/resource/${rType}`);
+    navigateWithQuery(`/coaching_areas/${areaId}/resource/${rType}`);
   };
 
   const handleBack = () => {
@@ -81,13 +111,13 @@ const Index = () => {
       if (typeof window !== "undefined" && window.history.length > 1) {
         window.history.back();
       } else {
-        router.push(`/coaching_areas/${areaId}`);
+        navigateWithQuery(`/coaching_areas/${areaId}`);
       }
     } else if (areaId) {
       if (typeof window !== "undefined" && window.history.length > 1) {
         window.history.back();
       } else {
-        router.push("/coaching_areas/");
+        navigateWithQuery("/coaching_areas/");
       }
     } else {
       handleExit();

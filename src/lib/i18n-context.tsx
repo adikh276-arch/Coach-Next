@@ -7,6 +7,7 @@ import { EN_STRINGS } from "@/lib/i18n-strings";
 // List of 35 generated languages
 const GENERATED_LANGS = [
   { code: 'en', name: 'English' },
+  { code: 'bg', name: 'Български' },
   { code: 'es', name: 'Español' },
   { code: 'fr', name: 'Français' },
   { code: 'de', name: 'Deutsch' },
@@ -65,9 +66,9 @@ i18n
       escapeValue: false
     },
     detection: {
-      order: ["querystring", "localStorage", "navigator"],
+      order: ["querystring"],
       lookupQuerystring: "lang",
-      caches: ["localStorage"]
+      caches: []
     }
   });
 

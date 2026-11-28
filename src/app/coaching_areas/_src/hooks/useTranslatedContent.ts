@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import type { AreaResources } from "@/data/resourcesContent";
 
 /**
  * Hook to handle translation of dynamic data objects.
@@ -18,11 +19,11 @@ export const useTranslatedContent = () => {
     paragraphs: t(`learn.${areaId}.${index}.content`, { defaultValue: original.paragraphs, returnObjects: true })
   });
 
-  const getTranslatedResource = (areaId: string, original: any) => {
+  const getTranslatedResource = (areaId: string, original: any): AreaResources => {
     return {
-      tips: t(`resources.${areaId}.tips`, { defaultValue: original.tips, returnObjects: true }),
-      quotes: t(`resources.${areaId}.quotes`, { defaultValue: original.quotes, returnObjects: true }),
-      ebooks: t(`resources.${areaId}.ebooks`, { defaultValue: original.ebooks, returnObjects: true }),
+      tips: (t(`resources.${areaId}.tips`, { defaultValue: original.tips, returnObjects: true }) as any) || original.tips,
+      quotes: (t(`resources.${areaId}.quotes`, { defaultValue: original.quotes, returnObjects: true }) as any) || original.quotes,
+      ebooks: (t(`resources.${areaId}.ebooks`, { defaultValue: original.ebooks, returnObjects: true }) as any) || original.ebooks,
     };
   };
 

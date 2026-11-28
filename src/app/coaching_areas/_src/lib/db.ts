@@ -24,7 +24,11 @@ const getTargetUrl = () => {
 const CONNECTION = getTargetUrl();
 
 if (!CONNECTION) {
-  console.error("[db] DATABASE_URL is not set. Database integration will remain disabled.");
+  if (process.env.NODE_ENV === 'development') {
+    console.info("[db] Running in offline/mock mode (DATABASE_URL not set).");
+  } else {
+    console.warn("[db] DATABASE_URL is not set. Database integration will remain disabled.");
+  }
 }
 
 const baseSql = CONNECTION ? neon(CONNECTION) : null;

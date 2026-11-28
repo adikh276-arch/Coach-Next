@@ -119,7 +119,7 @@ const SelfCareCheckinExercise = ({ template, onBack }: Props) => {
           <button
             onClick={onBack}
             className="flex h-10 w-10 items-center justify-center rounded-xl bg-card coaching-card-shadow transition-all hover:coaching-card-shadow-hover"
-            title="Back"
+            title={t("common.back", "Back")}
           >
             <ChevronLeft className="h-5 w-5 text-foreground" />
           </button>
@@ -181,7 +181,7 @@ const SelfCareCheckinExercise = ({ template, onBack }: Props) => {
           <button
             onClick={onBack}
             className="flex h-10 w-10 items-center justify-center rounded-xl bg-card coaching-card-shadow transition-all hover:coaching-card-shadow-hover"
-            title="Back"
+            title={t("common.back", "Back")}
           >
             <ChevronLeft className="h-5 w-5 text-foreground" />
           </button>

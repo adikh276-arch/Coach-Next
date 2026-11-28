@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { icons } from "lucide-react";
 import type { CoachingArea } from "@/data/coachingAreas";
+import { useTranslation } from "react-i18next";
 import { useTranslatedContent } from "@/hooks/useTranslatedContent";
 
 interface Props {
@@ -10,9 +11,11 @@ interface Props {
 }
 
 const CoachingAreaCard = ({ area, index, onClick }: Props) => {
+  const { t } = useTranslation();
   const { getTranslatedArea } = useTranslatedContent();
   const IconComponent = icons[area.lucideIcon as keyof typeof icons];
   const translatedArea = getTranslatedArea(area);
+  const areaName = t(`coaching.${area.id}.name`, { defaultValue: area.name });
 
   return (
     <motion.button
@@ -30,7 +33,7 @@ const CoachingAreaCard = ({ area, index, onClick }: Props) => {
         ) : (
           <img
             src={typeof area.image === 'object' ? (area.image as any).src : area.image}
-            alt={translatedArea.name}
+            alt={areaName}
             width={80}
             height={80}
             loading="eager"
@@ -39,7 +42,7 @@ const CoachingAreaCard = ({ area, index, onClick }: Props) => {
           />
         )}
       </div>
-      <span className="text-sm font-semibold text-foreground">{translatedArea.name}</span>
+      <span className="text-sm font-semibold text-foreground">{areaName}</span>
     </motion.button>
   );
 };
