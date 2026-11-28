@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import type { LearnArticle } from "@/data/learnContent";
 import { useTranslatedContent } from "@/hooks/useTranslatedContent";
 import { useTranslation } from "react-i18next";
@@ -25,15 +25,15 @@ const LearnDetail = ({ article: originalArticle, onBack, areaId, index }: Props)
       className="flex flex-col gap-5 pb-8"
     >
       {/* Header */}
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3">
         <button
           onClick={onBack}
-          className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card coaching-card-shadow transition-all hover:coaching-card-shadow-hover"
+          className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-card coaching-card-shadow transition-all hover:coaching-card-shadow-hover"
           title={t("common.back", "Back")}
         >
           <ChevronLeft className="h-5 w-5 text-foreground" />
         </button>
-        <h1 className="text-xl font-bold text-foreground leading-tight">
+        <h1 className="text-lg sm:text-xl font-bold text-foreground leading-tight">
           {article.title}
         </h1>
       </div>

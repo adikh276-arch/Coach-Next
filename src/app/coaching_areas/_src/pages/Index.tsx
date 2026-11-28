@@ -144,7 +144,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-lg px-4 py-6 sm:max-w-2xl">
+      <div className="mx-auto max-w-lg px-3 py-4 sm:px-6 sm:py-6 sm:max-w-2xl">
         <AnimatePresence mode="wait">
           {selectedExercise && specialType === "quiz" ? (
             <SelfCareQuizExercise
@@ -254,21 +254,21 @@ const Index = () => {
               exit={{ opacity: 0, x: -40 }}
               transition={{ duration: 0.25 }}
             >
-              <div className="relative flex items-center justify-between mb-8 px-2" dir="ltr">
+              <div className="relative flex items-center justify-between mb-4 sm:mb-8 px-1 sm:px-2" dir="ltr">
                 <button
                   onClick={handleBack}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-card coaching-card-shadow transition-all hover:coaching-card-shadow-hover border border-border/50"
+                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-card coaching-card-shadow transition-all hover:coaching-card-shadow-hover border border-border/50 shrink-0"
                   title={t("common.back", "Back")}
                 >
                   <ChevronLeft className="h-5 w-5 text-foreground" />
                 </button>
-                <h1 className="text-2xl font-bold text-slate-900 flex-1 text-center pr-10">{coachingAreasTitle}</h1>
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 flex-1 text-center pr-9 sm:pr-10">{coachingAreasTitle}</h1>
               </div>
               
-              <p className="mb-8 text-center text-sm font-medium text-slate-500">
+              <p className="mb-5 sm:mb-8 text-center text-xs sm:text-sm font-medium text-slate-500">
                 {whatInterestsYouSub}
               </p>
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-4">
                 {coachingAreas.map((area, i) => (
                   <CoachingAreaCard
                     key={area.id}
